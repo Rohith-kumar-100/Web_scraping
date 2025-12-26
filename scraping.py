@@ -49,9 +49,10 @@ with sync_playwright() as p:
             page.goto(product['full_url'], wait_until='domcontentloaded')
             page.wait_for_selector('div.product_main', timeout=5000)
 
-            availability = page.query_selector('p.instock.availability').inner_text().strip()
+            product['availability'] = page.query_selector('p.instock.availability').inner_text().strip()
         except Exception as e:
             print(f'error at {product["full_url"]}: {e}')
+            product['availability'] = None
     browser.close()
 
 
@@ -65,6 +66,7 @@ with pd.ExcelWriter('books24.xlsx', engine='xlsxwriter') as writer:
     worksheet = writer.sheets['Sheet1']
     worksheet.set_column('A:A', 50)
     worksheet.set_column('B:B', 10)
-    worksheet.set_column('C:C', 10)
+    worksheet.set_column('C:C', 40)
+    worksheet.set_column('D:D', 10)
 
 
